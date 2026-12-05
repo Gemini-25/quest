@@ -10,8 +10,10 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import io.github.gemini25.questlog.core.Placeholder
-import io.github.gemini25.questlog.designsystem.PlaceholderPanel
+import io.github.gemini25.questlog.core.rules.Leveling
+import io.github.gemini25.questlog.designsystem.component.PixelPanel
+import io.github.gemini25.questlog.designsystem.component.PixelText
+import io.github.gemini25.questlog.designsystem.theme.PixelTheme
 import kotlinx.serialization.Serializable
 
 @Serializable data object Home : NavKey
@@ -27,7 +29,11 @@ class MainActivity : ComponentActivity() {
                 onBack = { backStack.removeLastOrNull() },
                 entryProvider = entryProvider {
                     entry<Home> {
-                        PlaceholderPanel("XP ${Placeholder.xpForLevel(1)}", Modifier.safeDrawingPadding())
+                        PixelTheme {
+                            PixelPanel(Modifier.safeDrawingPadding()) {
+                                PixelText("퀘스트 로그 Lv.2까지 ${Leveling.xpToNext(1)} XP")
+                            }
+                        }
                     }
                 },
             )

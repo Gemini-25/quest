@@ -35,7 +35,7 @@ class MainActivityScreenshotTest {
 
     @Test
     fun launches() {
-        rule.onNodeWithText("XP 100").assertExists()
-        rule.onNodeWithText("XP 100").captureRoboImage("build/outputs/roborazzi/main.png")
+        rule.onNodeWithText("Lv.2까지 20 XP", substring = true).assertExists()
+        rule.onNodeWithText("Lv.2까지 20 XP", substring = true).captureRoboImage("build/outputs/roborazzi/main.png")
     }
 }
